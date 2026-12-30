@@ -69,7 +69,7 @@ def discover_connector(provider="github"):
     if override:
         return override.rstrip("/"), {"match": "connected", "via": "env override"}
     try:
-        r = subprocess.run(["sprite-env", "connectors", "find", provider, "--json"],
+        r = subprocess.run(["sprite-env", "connectors", "find", provider],
                            capture_output=True, text=True, timeout=10)
         info = json.loads(r.stdout or "{}")
         conn = info.get("connector") or {}
